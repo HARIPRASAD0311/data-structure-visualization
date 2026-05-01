@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DFS Visualizer — Learn Depth First Search</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">DFS <span class="logo-sub">Visualizer</span></span>
+      </div>
+      <p class="header-tagline">Learn Depth First Search — Step by Step</p>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Problem Selector -->
+    <section class="problem-bar">
+      <span class="problem-label">Choose Problem:</span>
+      <div class="problem-tabs" id="problem-tabs"></div>
+    </section>
+
+    <!-- Problem Info -->
+    <section class="problem-info" id="problem-info">
+      <div class="prob-title" id="prob-title"></div>
+      <div class="prob-desc" id="prob-desc"></div>
+    </section>
+
+    <!-- Two-column layout -->
+    <section class="viz-section">
+
+      <!-- LEFT: Matrix + Graph -->
+      <div class="left-panel">
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Adjacency Matrix</span>
+            <span class="card-hint" id="matrix-hint">Row = current node being scanned</span>
+          </div>
+          <div class="matrix-wrap">
+            <div id="matrix-grid" class="matrix-grid"></div>
+          </div>
+          <div class="matrix-legend">
+            <span class="leg-item"><span class="leg-dot green"></span>1 = edge exists</span>
+            <span class="leg-item"><span class="leg-dot red"></span>0 = no edge</span>
+            <span class="leg-item"><span class="leg-dot orange"></span>checking now</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Graph</span>
+            <span class="card-hint">Nodes light up as DFS visits them</span>
+          </div>
+          <div class="graph-wrap">
+            <svg id="graph-svg" width="100%" viewBox="0 0 320 260"></svg>
+          </div>
+          <div class="matrix-legend">
+            <span class="leg-item"><span class="leg-dot orange"></span>current node</span>
+            <span class="leg-item"><span class="leg-dot green"></span>visited</span>
+            <span class="leg-item"><span class="leg-dot gray"></span>not visited</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: Controls + Info -->
+      <div class="right-panel">
+
+        <div class="card msg-card">
+          <div class="card-header">
+            <span class="card-title">What is happening?</span>
+          </div>
+          <div class="msg-box" id="msg-box">Press Next to begin DFS.</div>
+          <div class="step-counter" id="step-counter">Step 0 of 0</div>
+        </div>
+
+        <div class="controls-row">
+          <button class="btn btn-sec" id="pbtn" onclick="go(-1)" disabled>← Prev</button>
+          <button class="btn btn-primary" id="nbtn" onclick="go(1)">Next →</button>
+          <button class="btn btn-sec" onclick="resetAll()">↺ Reset</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Visited Order</span>
+          </div>
+          <div class="badge-row" id="vis-row">
+            <span class="none-text">none yet</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Call Stack</span>
+            <span class="card-hint">top = current node</span>
+          </div>
+          <div class="badge-row" id="stack-row">
+            <span class="none-text">empty</span>
+          </div>
+        </div>
+
+        <div class="card code-card">
+          <div class="card-header">
+            <span class="card-title">C Code — DFS Function</span>
+          </div>
+          <pre class="code-block" id="code-block"><code></code></pre>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Key Concepts -->
+    <section class="concepts-section">
+      <h2 class="section-title">Key Concepts</h2>
+      <div class="concepts-grid">
+        <div class="concept-card">
+          <div class="concept-icon">⬇</div>
+          <div class="concept-title">Go Deep First</div>
+          <div class="concept-desc">DFS always goes as far as possible down one path before trying another. It never jumps sideways.</div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-icon">↩</div>
+          <div class="concept-title">Backtracking</div>
+          <div class="concept-desc">When a dead end is reached (no unvisited neighbours), DFS goes back to the previous node automatically via recursion.</div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-icon">☑</div>
+          <div class="concept-title">Visited Array</div>
+          <div class="concept-desc">We keep a visited[] array to avoid visiting the same node twice and prevent infinite loops in cyclic graphs.</div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-icon">⬡</div>
+          <div class="concept-title">Adjacency Matrix</div>
+          <div class="concept-desc">matrix[i][j] = 1 means there is an edge from node i to node j. We scan the entire row of the current node.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>DFS Visualizer — C Programming Lab &nbsp;|&nbsp; Built for students</p>
+  </footer>
+
+  <script src="problems.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
